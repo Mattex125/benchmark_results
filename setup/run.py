@@ -13,10 +13,18 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 BENCH_DIR = Path(__file__).resolve().parent.parent / ".bench"
-OLLAMA_API = "http://localhost:11434/v1"
 
+def ollama_api():    
+    host = os.environ.get("OLLAMA_HOST") or "localhost"
+    url = urlsplit(host if "://" in host else f"http://{host}")
+    netloc = url.netloc if url.port else f"{url.netloc}:11434"
+    return f"{url.scheme}://{netloc}/v1"
+
+
+OLLAMA_API = ollama_api()
 
 def parse_args():
     parser = argparse.ArgumentParser(

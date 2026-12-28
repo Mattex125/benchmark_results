@@ -44,8 +44,17 @@ Se `prepare.py` si interrompe, eliminare la cartella `.bench/<nome>` e rilanciar
 
 > **Attenzione:** i benchmark eseguono sul computer il codice scritto dal modello, senza una vera sandbox.
 
-## Contesto di Ollama
+## Ollama
+### Server
+Gli script usano il server Ollama su `localhost:11434`. Per usarne un altro, impostare la variabile d'ambiente `OLLAMA_HOST` nel formato `host:porta`:
 
+```bash
+OLLAMA_HOST=<host>:11434 python3 setup/run.py evalplus --model <modello>
+```
+
+Il modello deve essere presente su quel server, e il contesto di Code2Bench e LiveCodeBench va configurato lì (vedi sotto). Il codice scritto dal modello viene comunque eseguito sul computer che lancia lo script.
+
+### Contesto
 Ollama sceglie il contesto predefinito in base alla memoria della GPU, quindi può cambiare da un computer all'altro. EvalPlus lo imposta da solo; per gli altri due va configurato nel server.
 
 - **Linux (systemd):** `sudo systemctl edit ollama`, aggiungere le righe seguenti, poi `sudo systemctl restart ollama`.
